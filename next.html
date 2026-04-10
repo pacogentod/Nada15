@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Lato:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark:    #1a0e12;
+      --bg-mid:     #2a1820;
+      --bg-card:    #221318;
+      --rose:       #e8608a;
+      --rose-light: #f4a0bc;
+      --blush:      #c96080;
+      --gold:       #c9a96e;
+      --text-bright:#f9ede8;
+      --text-mid:   #d4a0b0;
+      --text-soft:  #a07080;
+      --border:     #5a2540;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      background: var(--bg-dark);
+      color: var(--text-bright);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    /* Luxury Background */
+    .luxury-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 10% 20%, #6b1a3544 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 15%, #4a102844 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 85%, #3d1a2855 0%, transparent 55%),
+        linear-gradient(160deg, #1a0e12 0%, #2a1820 50%, #1e0f15 100%);
+      z-index: -2;
+      animation: luxuryPulse 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes luxuryPulse {
+      from { opacity: 0.85; }
+      to { opacity: 1; }
+    }
+
+    .luxury-bg::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1' fill='%23e8608a' fill-opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Envelope Container */
+    .envelope-container {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      z-index: 10;
+    }
+
+    /* Envelope Flap */
+    .envelope-flap {
+      width: 100%;
+      height: 70px;
+      background: linear-gradient(135deg, var(--border), var(--blush));
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+    }
+
+    .envelope-flap:hover {
+      transform: translateY(-4px) rotateX(10deg);
+    }
+
+    .envelope-flap::after {
+      content: "💌";
+      font-size: 30px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Letter Content */
+    .letter-content {
+      background: var(--bg-card);
+      padding: 48px 44px 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      position: relative;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      animation: letterReveal 1s ease-out 0.3s both;
+      opacity: 0;
+    }
+
+    @keyframes letterReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-content::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        transparent, 
+        transparent 31px,
+        rgba(90, 37, 64, 0.05) 31px, 
+        rgba(90, 37, 64, 0.05) 32px
+      );
+      pointer-events: none;
+    }
+
+    .letter-to {
+      font-family: 'Great Vibes', cursive;
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: block;
+      opacity: 0.85;
+      letter-spacing: 0.5px;
+    }
+
+    .letter-text {
+      font-size: 17px;
+      line-height: 2.1;
+      color: var(--text-mid);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 24px;
+    }
+
+    .letter-text em {
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 400;
+    }
+
+    .letter-sign {
+      margin-top: 32px;
+      text-align: right;
+      font-family: 'Great Vibes', cursive;
+      font-size: 24px;
+      color: var(--rose);
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-sign::before {
+      content: "With love,";
+      display: block;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--rose), var(--blush));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 18px rgba(232, 96, 138, 0.35);
+      z-index: 20;
+      border: 3px solid var(--bg-card);
+      animation: heartbeat 2s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      14% { transform: translateX(-50%) scale(1.1); }
+      28% { transform: translateX(-50%) scale(1); }
+      42% { transform: translateX(-50%) scale(1.05); }
+      70% { transform: translateX(-50%) scale(1); }
+    }
+
+    /* Envelope Bottom */
+    .envelope-bottom {
+      background: linear-gradient(135deg, var(--bg-mid), var(--bg-card));
+      border-radius: 0 0 28px 28px;
+      padding: 28px 44px 36px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+    }
+
+    .flower-row {
+      font-size: 22px;
+      letter-spacing: 8px;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-block;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold), var(--blush), var(--gold));
+      border-radius: 40px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(232, 96, 138, 0.15);
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .btn span {
+      display: block;
+      padding: 13px 34px;
+      background: var(--bg-card);
+      border-radius: 38px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--rose);
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(232, 96, 138, 0.25);
+    }
+
+    .btn:hover span {
+      background: var(--rose);
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* Audio Control */
+    .audio-control {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--rose), var(--blush));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(232, 96, 138, 0.4);
+      cursor: pointer;
+      z-index: 100;
+      border: 2px solid var(--bg-card);
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: audioFadeIn 0.5s ease-out 1s forwards;
+    }
+
+    .audio-control:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 32px rgba(232, 96, 138, 0.5);
+    }
+
+    .audio-control.playing::after {
+      content: "⏸️";
+      font-size: 20px;
+    }
+
+    .audio-control:not(.playing)::after {
+      content: "▶️";
+      font-size: 18px;
+    }
+
+    @keyframes audioFadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Floating Hearts */
+    .heart-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 20px;
+      opacity: 0;
+      animation: heartRise linear forwards;
+    }
+
+    @keyframes heartRise {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-280px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 520px) {
+      .letter-content {
+        padding: 36px 24px 30px;
+      }
+      
+      .letter-text {
+        font-size: 16px;
+      }
+      
+      .envelope-bottom {
+        padding: 22px 24px 30px;
+      }
+      
+      .audio-control {
+        bottom: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    /* Focus states for accessibility */
+    .audio-control:focus,
+    .envelope-flap:focus,
+    .wax-seal:focus,
+    .btn:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="luxury-bg"></div>
+
+  <!-- Envelope Container -->
+  <div class="envelope-container">
+    <div class="envelope-flap" role="button" tabindex="0" aria-label="Open envelope"></div>
+
+    <div class="letter-content">
+      <div class="wax-seal" role="img" aria-label="Love seal" tabindex="0">💗</div>
+      
+      <span class="letter-to">Dear Nada,</span>
+
+      <div class="letter-text">
+        Mungkin hari ini memang kurang baik. Mungkin hari ini rasanya lebih sulit<br><br>
+
+        Namun hari ini kamu masih jadi kamu.<br>
+        Kamu yang selalu hebat dan berusaha.<br>
+        Tidak perlu terlihat kuat <em>Selama kamu masih menjadi kamu</em>.<br><br>
+
+        Aku sedikit sedih tapi juga sedikit senang.<br>
+        Aku kelelahan tapi juga merasa tenang, karena aku punya kamu.<br><br>
+
+        Aku mungkin tidak sempurna,<br>
+        tapi aku akan selalu berusaha<br>
+        untuk mencintaimu dengan cara terbaikku. 💖
+      </div>
+
+      <div class="letter-sign">— Selalu untukmu ✨</div>
+    </div>
+
+    <div class="envelope-bottom">
+      <div class="flower-row">🌷 🌷 🌷</div>
+      <a href="music.html" class="btn">
+        <span>Son horeg 💕</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Audio Control -->
+  <button class="audio-control" id="audioControl" aria-label="Toggle audio" tabindex="0"></button>
+
+  <audio id="backgroundAudio" src="Clairo.mp3" preload="auto" loop></audio>
+
+  <script>
+    class LoveLetter {
+      constructor() {
+        this.audio = document.getElementById('backgroundAudio');
+        this.audioControl = document.getElementById('audioControl');
+        this.isPlaying = false;
+        this.hasInteracted = false;
+        
+        this.init();
+      }
+
+      init() {
+        this.setupAudio();
+        this.setupInteractions();
+        this.setupKeyboardNavigation();
+      }
+
+      setupAudio() {
+        // Autoplay after first interaction
+        const enableAudio = () => {
+          this.audio.play().then(() => {
+            this.isPlaying = true;
+            this.audioControl.classList.add('playing');
+            this.hasInteracted = true;
+          }).catch(() => {});
+          document.removeEventListener('click', enableAudio);
+          document.removeEventListener('keydown', enableAudio);
+        };
+
+        document.addEventListener('click', enableAudio, { once: true });
+        document.addEventListener('keydown', enableAudio, { once: true });
+
+        // Audio control toggle
+        this.audioControl.addEventListener('click', () => this.toggleAudio());
+      }
+
+      toggleAudio() {
+        if (this.isPlaying) {
+          this.audio.pause();
+          this.isPlaying = false;
+          this.audioControl.classList.remove('playing');
+        } else {
+          this.audio.play();
+          this.isPlaying = true;
+          this.audioControl.classList.add('playing');
+        }
+      }
+
+      setupInteractions() {
+        // Heart explosion on click
+        document.addEventListener('click', (e) => {
+          this.createHeartExplosion(e.clientX, e.clientY);
+        });
+
+        // Heart explosion on seal click
+        document.querySelector('.wax-seal').addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.createHeartExplosion(e.clientX, e.clientY);
+        });
+      }
+
+      createHeartExplosion(x, y) {
+        const emojis = ['💗', '💖', '💕', '🌸', '✨'];
+        
+        for (let i = 0; i < 3; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'heart-float';
+          heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          heart.style.left = `${x + (Math.random() - 0.5) * 60}px`;
+          heart.style.top = `${y}px`;
+          heart.style.animationDuration = `${1.5 + Math.random()}s`;
+          heart.style.animationDelay = `${i * 0.1}s`;
+          
+          document.body.appendChild(heart);
+          
+          setTimeout(() => heart.remove(), 2500);
+        }
+      }
+
+      setupKeyboardNavigation() {
+        // Keyboard support for envelope flap
+        document.querySelector('.envelope-flap').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            document.querySelector('.envelope-flap').focus();
+          }
+        });
+      }
+    }
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      new LoveLetter();
+    });
+  </script>
+</body>
+</html>

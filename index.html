@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Nada 🎂</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+
+/* ══════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════ */
+:root {
+  --bg-dark:      #0f0a0d;
+  --bg-mid:       #1f1318;
+  --bg-card:      #1a0e12;
+  --bg-elevated:  #241620;
+  --rose:         #e8608a;
+  --rose-light:   #f4a0bc;
+  --rose-lighter: #fad4e0;
+  --blush:        #d17a94;
+  --blush-dark:   #b85a78;
+  --gold:         #d4a76a;
+  --gold-light:   #e8d5b0;
+  --text-bright:  #fdf8f6;
+  --text-mid:     #d9b5c3;
+  --text-soft:    #9d7a8f;
+  --text-muted:   #6d4d60;
+  --border:       #3d2a35;
+
+  --ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.4, 1);
+  --t-fast:       0.2s;
+  --t-med:        0.3s;
+  --t-slow:       0.5s;
+  --t-slower:     0.8s;
+}
+
+/* ══════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  color: var(--text-bright);
+  background: var(--bg-dark);
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='16'%3E🌸%3C/text%3E%3C/svg%3E"), auto;
+}
+
+/* ── Aksesibilitas: focus-visible jelas ── */
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Canvas confetti */
+canvas {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 1;
+}
+
+/* ══════════════════════════════════════
+   BACKGROUND — optimized gradients
+══════════════════════════════════════ */
+.luxury-bg {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    radial-gradient(ellipse at 10% 20%, #6b1a3544 0%, transparent 50%),
+    linear-gradient(160deg, #1a0e12 0%, #2a1820 50%, #1e0f15 100%);
+  z-index: -2;
+  animation: luxuryPulse 12s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+@keyframes luxuryPulse { from { opacity: .85; } to { opacity: 1; } }
+
+.luxury-bg::after {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1' fill='%23e8608a' fill-opacity='0.04'/%3E%3C/svg%3E");
+  z-index: -1; pointer-events: none;
+  will-change: auto;
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 24px;
+  position: relative; text-align: center;
+}
+.hero::before {
+  content: "✿  ✿  ✿";
+  position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; letter-spacing: 20px; color: var(--border); opacity: .8;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'Great Vibes', cursive;
+  font-size: 22px; color: var(--gold); margin-bottom: 8px;
+  animation: fadeDown 1.2s ease both;
+  text-shadow: 0 2px 12px #c9a96e55;
+}
+
+.hero-rule {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 auto 24px;
+  animation: fadeDown 1.2s .1s ease both;
+}
+.hero-rule::before {
+  content: ""; flex: 1; height: 1px; max-width: 80px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.hero-rule::after {
+  content: ""; flex: 1; height: 1px; max-width: 80px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.hero-rule span { font-size: 13px; color: var(--gold); letter-spacing: 4px; }
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300; font-size: clamp(50px, 9vw, 96px);
+  line-height: 1.1; color: var(--text-bright);
+  animation: fadeDown 1.2s .2s ease both;
+  letter-spacing: -1px; text-shadow: 0 4px 30px #e8608a22;
+}
+.hero h1 em { font-style: italic; color: var(--rose); font-weight: 400; }
+
+.hero-sub {
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px; color: var(--text-mid);
+  margin-top: 14px;
+  animation: fadeDown 1.2s .35s ease both;
+}
+
+/* ══════════════════════════════════════
+   COUNTDOWN
+══════════════════════════════════════ */
+.countdown-wrap {
+  margin-top: 52px;
+  animation: fadeUp 1.2s .5s ease both;
+}
+
+.countdown-frame {
+  display: inline-block; padding: 2px;
+  background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
+  border-radius: 30px;
+  box-shadow: 
+    0 12px 48px rgba(232, 96, 138, 0.18),
+    0 0 80px rgba(212, 167, 106, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: framePulse 3s var(--ease-in-out) infinite;
+}
+
+@keyframes framePulse {
+  0%, 100% { box-shadow: 0 12px 48px rgba(232, 96, 138, 0.18), 0 0 80px rgba(212, 167, 106, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+  50% { box-shadow: 0 16px 56px rgba(232, 96, 138, 0.25), 0 0 100px rgba(212, 167, 106, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+}
+
+.countdown {
+  display: inline-flex; align-items: stretch;
+  background: rgba(26, 14, 18, 0.95);
+  backdrop-filter: blur(14px);
+  padding: 28px 36px;
+  border-radius: 28px;
+  gap: 0;
+  border: 1px solid rgba(212, 167, 106, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 18px 60px rgba(232, 96, 138, 0.12),
+    inset 0 0 18px rgba(232, 96, 138, 0.08);
+  transition: box-shadow 0.6s var(--ease-in-out), transform 0.6s var(--ease-in-out);
+}
+.countdown:hover,
+.countdown:focus-within {
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.12),
+    0 24px 80px rgba(232, 96, 138, 0.22),
+    inset 0 0 26px rgba(232, 96, 138, 0.12);
+  transform: translateY(-2px);
+}
+
+.cd-block {
+  text-align: center; padding: 0 22px; position: relative;
+}
+.cd-block:not(:last-child)::after {
+  content: "";
+  position: absolute; right: 0; top: 15%; height: 70%; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+}
+
+.cd-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600; font-size: 58px;
+  color: var(--rose-light); line-height: 1;
+  display: block; letter-spacing: -2px;
+  text-shadow: 
+    0 0 12px rgba(232, 96, 138, 0.6),
+    0 0 24px rgba(232, 96, 138, 0.3);
+  transition: transform 0.12s var(--ease-spring), color 0.3s ease;
+  font-variant-numeric: tabular-nums;
+}
+.cd-num.tick { 
+  animation: numberTick 0.4s var(--ease-spring) forwards;
+}
+
+@keyframes numberTick {
+  0% { transform: scale(1) translateY(0); opacity: 1; }
+  50% { transform: scale(1.12) translateY(-4px); }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.cd-unit-label {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-soft); margin-top: 7px; display: block; font-weight: 400;
+}
+
+.countdown-caption {
+  margin-top: 18px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 19px; color: var(--text-soft);
+}
+
+.birthday-message { display: none; animation: fadeUp 1.2s ease both; }
+.birthday-message h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 5vw, 46px); font-weight: 300; font-style: italic;
+  color: var(--rose); margin-top: 30px;
+}
+.birthday-message p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 22px; color: var(--text-mid); margin-top: 10px;
+}
+
+/* ══════════════════════════════════════
+   LETTER OVERLAY
+══════════════════════════════════════ */
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 10, 13, 0.72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s var(--ease-out), visibility .35s var(--ease-out);
+  z-index: 1500;
+}
+.letter-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+.letter-card {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(28, 16, 22, 0.96), rgba(232, 96, 138, 0.14));
+  border: 1px solid rgba(232, 96, 138, 0.22);
+  border-radius: 28px;
+  padding: 34px 32px;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  transform: scale(0.88);
+  opacity: 0;
+  transition: transform .35s var(--ease-smooth), opacity .35s var(--ease-out);
+  backdrop-filter: blur(18px);
+}
+.letter-overlay.is-visible .letter-card {
+  transform: scale(1);
+  opacity: 1;
+}
+.letter-card.letter-pulse {
+  animation: letterPulse 0.45s ease-out both;
+}
+.letter-card::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(232,96,138,0.35) 70%, transparent 100%);
+  opacity: 0;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.letter-overlay.is-visible .letter-card::after {
+  opacity: 1;
+  transform: scale(1.1);
+  animation: sparklePulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes sparklePulse {
+  from { transform: scale(0.9); opacity: 0.75; }
+  to   { transform: scale(1.15); opacity: 1; }
+}
+@keyframes letterPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+.letter-content {
+  position: relative;
+  z-index: 1;
+  color: var(--text-bright);
+}
+.letter-content h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(28px, 5vw, 40px);
+  color: var(--rose-light);
+  margin-bottom: 18px;
+}
+.letter-content p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #f7e7ed;
+  margin-bottom: 16px;
+}
+.letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.letter-button {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.06);
+  color: var(--text-bright);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.letter-button:hover,
+.letter-button:focus-visible {
+  background: rgba(232,96,138,0.16);
+  box-shadow: 0 10px 24px rgba(232,96,138,0.18);
+  transform: translateY(-1px);
+}
+.letter-button:focus-visible {
+  outline: 2px solid rgba(232,96,138,0.65);
+  outline-offset: 3px;
+}
+.scroll-hint {
+  position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: .35; font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--text-soft); animation: scrollBounce 2.5s ease infinite;
+  pointer-events: none;
+}
+.scroll-hint::after { content: "↓"; font-size: 18px; letter-spacing: 0; }
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(9px); }
+}
+
+/* ══════════════════════════════════════
+   SECTIONS
+══════════════════════════════════════ */
+.section { padding: 110px 24px; position: relative; }
+
+.section-eyebrow {
+  font-family: 'Great Vibes', cursive;
+  font-size: 20px; color: var(--gold);
+  text-align: center; display: block; margin-bottom: 6px;
+}
+.section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300; font-style: italic;
+  font-size: clamp(30px, 5vw, 46px);
+  text-align: center; color: var(--text-bright); margin-bottom: 14px;
+}
+.section-ornament {
+  text-align: center; font-size: 13px; letter-spacing: 16px;
+  color: var(--gold); margin-bottom: 60px; opacity: .5;
+}
+
+/* ══════════════════════════════════════
+   CARDS
+══════════════════════════════════════ */
+.cards-wrap {
+  max-width: 980px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px;
+}
+.card {
+  background: linear-gradient(135deg, rgba(26, 14, 18, 0.8), rgba(36, 22, 32, 0.6));
+  backdrop-filter: blur(8px);
+  border-radius: 22px; padding: 40px 34px;
+  font-size: 16px; line-height: 1.95; color: var(--text-mid);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(232, 96, 138, 0.08);
+  border: 1px solid rgba(212, 167, 106, 0.15);
+  transition: 
+    transform var(--t-med) var(--ease-smooth), 
+    box-shadow var(--t-med) var(--ease-smooth),
+    border-color var(--t-med) ease,
+    background var(--t-med) ease,
+    color var(--t-med) var(--ease-smooth),
+    text-shadow var(--t-med) var(--ease-smooth);
+  position: relative; overflow: hidden;
+  will-change: transform, box-shadow;
+  letter-spacing: 0.2px;
+}
+.card::before {
+  content: ""; position: absolute; top: 0; left: 15%; right: 15%;
+  height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  opacity: 0.5;
+}
+.card::after {
+  content: "\201C";
+  position: absolute; top: 12px; left: 18px;
+  font-size: 48px; color: var(--rose);
+  font-family: 'Cormorant Garamond', serif; line-height: 1; opacity: 0.3;
+  text-shadow: 0 0 12px rgba(232, 96, 138, 0.2);
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 
+    0 20px 48px rgba(232, 96, 138, 0.18),
+    0 8px 24px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(232, 96, 138, 0.12);
+  border-color: var(--rose-light);
+  background: linear-gradient(135deg, rgba(26, 14, 18, 0.9), rgba(36, 22, 32, 0.7));
+  color: var(--text-bright);
+  text-shadow: 0 0 16px rgba(232,96,138,0.18);
+}
+
+/* ══════════════════════════════════════
+   MEMORY GALLERY
+══════════════════════════════════════ */
+.memory-bg { background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-mid) 100%); }
+
+.memory-gallery {
+  max-width: 820px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 36px;
+}
+.memory-card {
+  background: linear-gradient(135deg, rgba(26, 14, 18, 0.8), rgba(36, 22, 32, 0.6));
+  backdrop-filter: blur(8px);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 
+    0 8px 28px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(232, 96, 138, 0.08);
+  border: 1px solid rgba(212, 167, 106, 0.15);
+  transition: 
+    transform var(--t-slow) var(--ease-smooth), 
+    box-shadow var(--t-slow) var(--ease-smooth),
+    filter var(--t-slow) ease;
+  will-change: transform, filter;
+}
+.memory-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 
+    0 24px 56px rgba(232, 96, 138, 0.22),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(232, 96, 138, 0.12);
+  filter: brightness(1.05);
+}
+.memory-card img {
+  width: 100%; height: 310px; object-fit: cover; display: block;
+  /* lazy load: ditangani via atribut HTML */
+}
+.memory-caption {
+  padding: 22px 24px;
+  font-family: 'Great Vibes', cursive; font-size: 19px;
+  color: var(--rose-light); line-height: 1.5; border-top: 1px solid var(--border);
+}
+
+/* ══════════════════════════════════════
+   MINI MUSIC PLAYER
+══════════════════════════════════════ */
+.music-player {
+  position: fixed;
+  bottom: 24px; left: 50%; transform: translateX(-50%);
+  width: min(520px, 92vw);
+  background: #0e0a0cee;
+  border-radius: 16px;
+  padding: 10px 20px 12px;
+  box-shadow: 0 8px 40px #000000aa, 0 0 0 1px var(--border);
+  z-index: 1000;
+  display: flex; flex-direction: column; gap: 6px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* top row */
+.mp-top {
+  display: flex; align-items: center; gap: 14px;
+}
+
+/* cover thumbnail */
+.music-cover {
+  width: 42px; height: 42px; flex-shrink: 0;
+  background-size: cover; background-position: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px #00000055;
+  background-color: var(--bg-mid);
+  transition: box-shadow var(--t-med) ease, border-radius var(--t-slow) ease;
+}
+/* now-playing: glow + slight spin feel */
+.music-cover.is-playing {
+  box-shadow: 0 0 0 2px var(--rose), 0 0 18px rgba(232,96,138,.45), 0 2px 10px #00000055;
+}
+
+/* song info */
+.mp-info { flex: 1; min-width: 0; }
+.music-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 13px;
+  font-weight: 600; color: var(--text-bright);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: opacity var(--t-fast) ease;
+}
+.music-title.fading { opacity: 0; }
+
+.music-artist {
+  font-size: 9px; color: var(--text-soft);
+  letter-spacing: 2px; text-transform: uppercase; margin-top: 1px;
+}
+
+/* controls */
+.music-controls {
+  display: flex; align-items: center; gap: 14px; flex-shrink: 0;
+}
+.music-controls button {
+  background: none; border: none; color: var(--text-soft);
+  font-size: 15px; cursor: pointer; padding: 4px;
+  line-height: 1; border-radius: 50%;
+  transition: color var(--t-fast) ease, transform var(--t-fast) ease;
+}
+.music-controls button:hover { color: white; transform: scale(1.2); }
+
+/* play/pause button — rounded pill */
+.btn-play {
+  width: 32px; height: 32px;
+  background: white !important; border-radius: 50% !important;
+  color: #0e0a0c !important; font-size: 13px !important;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px #ffffff2a;
+  transition: transform var(--t-fast) ease,
+              box-shadow var(--t-fast) ease !important;
+  will-change: transform;
+}
+.btn-play:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 3px 12px #ffffff38 !important;
+  color: #0e0a0c !important;
+}
+/* pulse saat sedang memutar */
+.btn-play.is-playing {
+  animation: playPulse 2s ease-in-out infinite;
+}
+@keyframes playPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(232,96,138,.4); }
+  60%  { box-shadow: 0 0 0 6px rgba(232,96,138,.0); }
+  100% { box-shadow: 0 0 0 0 rgba(232,96,138,.0); }
+}
+
+/* playlist button */
+.btn-list {
+  font-size: 13px; color: var(--text-soft); cursor: pointer;
+  background: none; border: none; padding: 4px; line-height: 1;
+  border-radius: 4px;
+  transition: color var(--t-fast) ease;
+}
+.btn-list:hover { color: white; }
+
+/* progress row */
+.mp-progress-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.mp-time {
+  font-size: 10px; color: var(--text-soft);
+  font-weight: 300; min-width: 28px;
+}
+.mp-time.right { text-align: right; }
+
+.music-progress {
+  flex: 1; height: 3px;
+  background: #ffffff18;
+  border-radius: 10px; cursor: pointer; position: relative;
+  transition: height .15s ease;
+}
+.music-progress:hover { height: 5px; margin: -1px 0; }
+
+.music-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose-light), var(--rose));
+  border-radius: 10px; width: 0%;
+  transition: width .3s ease;
+  position: relative;
+  box-shadow: 0 0 6px rgba(232,96,138,.5);
+}
+.music-progress-bar::after {
+  content: ""; position: absolute; right: -5px; top: 50%;
+  transform: translateY(-50%);
+  width: 10px; height: 10px; background: white; border-radius: 50%;
+  opacity: 0; transition: opacity .2s ease;
+  box-shadow: 0 0 6px #ffffff88;
+}
+.music-progress:hover .music-progress-bar::after { opacity: 1; }
+
+/* playlist panel */
+.playlist-panel {
+  display: none;
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.playlist-panel.open { display: block; }
+
+.song {
+  padding: 6px 8px; border-radius: 6px; cursor: pointer;
+  font-size: 11px; color: var(--text-soft);
+  transition: background var(--t-fast) ease, color var(--t-fast) ease;
+}
+.song:hover { background: var(--bg-mid); color: var(--text-mid); }
+.song.active { background: linear-gradient(90deg, var(--rose), var(--blush)); color: white; }
+/* keyboard focus untuk item playlist */
+.song:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════
+   CTA
+══════════════════════════════════════ */
+.cta-wrap { padding: 80px 24px 160px; text-align: center; }
+.cta-eyebrow {
+  font-family: 'Great Vibes', cursive;
+  font-size: 20px; color: var(--text-soft); margin-bottom: 24px; display: block;
+}
+.next-button {
+  display: inline-block; padding: 2px;
+  background: linear-gradient(135deg, var(--gold), var(--blush), var(--gold));
+  border-radius: 50px; text-decoration: none;
+  box-shadow: 0 6px 20px #e8608a20;
+  transition: transform var(--t-med) ease, box-shadow var(--t-med) ease;
+  will-change: transform;
+}
+.next-button span {
+  display: block; padding: 17px 52px;
+  background: var(--bg-card); border-radius: 50px;
+  font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600;
+  color: var(--rose); letter-spacing: 1px;
+  transition: background var(--t-med) ease, color var(--t-med) ease;
+}
+.next-button:hover { transform: translateY(-4px); box-shadow: 0 12px 28px #e8608a32; }
+.next-button:hover span { background: var(--rose); color: white; }
+
+/* ══════════════════════════════════════
+   FALLING ELEMENTS (BUNNY, KUSINK ONLY)
+══════════════════════════════════════ */
+.bunny, .kusink {
+  position: fixed; top: -120px; pointer-events: none; z-index: 0;
+  animation: floatDown linear forwards;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+
+}
+
+@keyframes floatDown {
+  0%   { transform: translateY(-120px) translateX(0) rotate(0deg); opacity: 1; }
+  25%  { transform: translateY(25vh) translateX(12px) rotate(80deg); }
+  50%  { transform: translateY(50vh) translateX(-12px) rotate(170deg); }
+  75%  { transform: translateY(75vh) translateX(8px) rotate(260deg); }
+  100% { transform: translateY(110vh) translateX(-6px) rotate(350deg); opacity: 0; }
+}
+
+/* ══════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════ */
+.divider {
+  display: flex; align-items: center;
+  max-width: 500px; margin: 0 auto; padding: 16px 0; gap: 16px;
+}
+.divider::before {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.divider::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.divider span { font-size: 18px; letter-spacing: 10px; color: var(--gold); opacity: .5; }
+
+/* ══════════════════════════════════════
+   CORE ANIMATIONS
+══════════════════════════════════════ */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — MOBILE
+══════════════════════════════════════ */
+@media (max-width: 640px) {
+  .countdown { padding: 18px 8px; }
+  .cd-block { padding: 0 10px; }
+  .cd-num { font-size: 36px; }
+  .music-player { width: 94vw; bottom: 16px; }
+  .mp-info { max-width: 120px; }
+}
+
+/* ══════════════════════════════════════
+   PREFERS REDUCED MOTION
+   Hormati preferensi aksesibilitas pengguna
+══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  /* Matikan semua animasi berat */
+  .bunny, .kusink { display: none !important; }
+
+  /* Kurangi semua transisi & animasi CSS */
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  /* Kecuali countdown yang fungsional */
+  .cd-num { transition: none !important; }
+}
+
+#lockedContent {
+  transition: opacity 0.6s var(--ease-in-out), filter 0.6s var(--ease-in-out);
+}
+#lockedContent.locked {
+  opacity: 0.3;
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+#lockedContent.locked * {
+  pointer-events: none;
+}
+#lockedContent:not(.locked) {
+  opacity: 1;
+  filter: none;
+}
+.countdown-subtext {
+  font-family: 'Lato', sans-serif;
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--text-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s var(--ease-in-out), transform 0.45s var(--ease-in-out);
+}
+
+.lock-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 10, 13, 0.72);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease-in-out), visibility 0.45s var(--ease-in-out);
+  z-index: 1800;
+}
+.lock-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+.lock-card {
+  width: min(100%, 420px);
+  padding: 32px 30px;
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(22, 12, 18, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-in-out), opacity 0.45s var(--ease-in-out);
+}
+.lock-overlay.is-visible .lock-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lock-icon {
+  display: inline-block;
+  font-size: clamp(42px, 6vw, 56px);
+  margin-bottom: 18px;
+  color: var(--rose-light);
+  animation: lockPulse 1.8s ease-in-out infinite alternate;
+}
+.lock-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 5vw, 34px);
+  margin-bottom: 10px;
+  color: var(--text-bright);
+}
+.lock-copy {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--text-soft);
+}
+@keyframes lockPulse {
+  from { transform: translateY(0) scale(1); text-shadow: 0 0 12px rgba(232, 96, 138, 0.3); }
+  to   { transform: translateY(-2px) scale(1.02); text-shadow: 0 0 28px rgba(232, 96, 138, 0.45); }
+}
+
+  </style>
+</head>
+<body>
+
+<div class="luxury-bg" role="presentation" aria-hidden="true"></div>
+<canvas id="confetti" role="presentation" aria-hidden="true"></canvas>
+
+<div class="lock-overlay" id="lockOverlay" aria-hidden="true">
+  <div class="lock-card" role="status" aria-live="polite">
+    <div class="lock-icon" aria-hidden="true">🔒</div>
+    <h2 class="lock-title">Tunggu ya...</h2>
+    <p class="lock-copy">Sesuatu yang spesial sedang menunggumu 💖</p>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<main>
+  <section class="hero" aria-label="Ucapan ulang tahun">
+    <p class="hero-eyebrow" aria-hidden="true">with all my heart</p>
+    <div class="hero-rule" aria-hidden="true"><span>&#10022;</span></div>
+
+    <h1>Happy Birthday,<br><em>Nada</em> 🎂</h1>
+    <p class="hero-sub">Countdown spesial untuk seseorang yang sangat istimewa 💖</p>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-wrap" aria-label="Hitung mundur menuju hari ulang tahun">
+      <div class="countdown-frame">
+        <div class="countdown" id="countdown" role="timer" aria-live="polite" aria-label="Waktu tersisa">
+
+          <div class="cd-block">
+            <span class="cd-num" id="cd-days" aria-label="hari">00</span>
+            <span class="cd-unit-label" aria-hidden="true">Hari</span>
+          </div>
+
+          <div class="cd-block">
+            <span class="cd-num" id="cd-hours" aria-label="jam">00</span>
+            <span class="cd-unit-label" aria-hidden="true">Jam</span>
+          </div>
+
+          <div class="cd-block">
+            <span class="cd-num" id="cd-minutes" aria-label="menit">00</span>
+            <span class="cd-unit-label" aria-hidden="true">Menit</span>
+          </div>
+
+          <div class="cd-block">
+            <span class="cd-num" id="cd-seconds" aria-label="detik">00</span>
+            <span class="cd-unit-label" aria-hidden="true">Detik</span>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="countdown-caption" id="cdCaption">menghitung hari menuju harimu 🌸</p>
+      <p class="countdown-subtext" id="countdownLockNote">Sabar ya... ini worth it kok 💖</p>
+
+      <div class="birthday-message" id="birthdayMessage" role="alert">
+        <h2>🎂 Selamat Ulang Tahun, Nada! 🎉</h2>
+        <p>Semoga harimu dipenuhi kebahagiaan, tawa, dan cinta yang berlimpah 💖</p>
+      </div>
+    </div>
+
+    <p class="scroll-hint" aria-hidden="true">scroll</p>
+  </section>
+
+  <div id="lockedContent" class="locked">
+
+  <!-- ══ THINGS I WANT TO SAY ══ -->
+  <section class="section" aria-label="Pesan untukmu">
+    <span class="section-eyebrow">selalu untukmu</span>
+    <h2>Hal yang Ingin Aku Katakan 💖</h2>
+    <p class="section-ornament" aria-hidden="true">&#183; &#183; &#183; &#10022; &#183; &#183; &#183;</p>
+
+    <div class="cards-wrap" role="list">
+
+      <article class="card" role="listitem">
+        Bahkan jika aku melihatmu dari kejauhan, aku sudah tau yang mana yang paling indah, dan entah kenapa mataku langsung tertuju padamu.
+      </article>
+
+      <article class="card" role="listitem">
+        Yang hebat dari dirimu bukan cuma imut atau parasmu saja, terkadang dirimu juga bisa mengerti keadaan orang lain, padahal di usiamu saat ini kamu belum diajarkan untuk begitu.
+      </article>
+
+      <article class="card" role="listitem">
+        You're a perfect being with all your flaws and imperfections, and that's why I fell for you, because you are real and genuine, and that's what makes you so special to me.
+      </article>
+
+      <article class="card" role="listitem">
+        Kalau kata Hindia Baskara Putra,<br><br>
+        <em style="color:var(--rose-light)">
+          "Seberapa jauh dari sini<br>
+          Tembok-tembok ini tak berarti<br>
+          Asal kulihat senyummu hari ini<br>
+          Mendengar keluhmu malam nanti<br><br>
+          Selama kau ada aku tak apa<br>
+          Apa pun yang terjadi tidak apa"
+        </em><br><br>
+        &#8212; Ramai Sepi Bersama, Hindia Baskara Putra
+      </article>
+
+      <article class="card" role="listitem">
+        Jika bulan setia menemani malam dengan cahayanya, maka aku pun ingin setia menemani hidupmu dengan perasaanku. Bahkan jika waktu memaksaku menunggu sangat lama, aku akan tetap bertahan, selama akhirnya aku bisa bersamamu lagi.
+      </article>
+
+      <article class="card" role="listitem">
+        I may not be the best for you, but I will always try to be the best for you — even if it means being the worst for myself.
+      </article>
+
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>🌸</span></div>
+
+  <!-- ══ MEMORY GALLERY ══ -->
+  <section class="section memory-bg" aria-label="Galeri foto kenangan">
+    <span class="section-eyebrow">Foto Yang Aku Sukai</span>
+    <h2>Foto Favoritku dari Kamu 📸</h2>
+    <p class="section-ornament" aria-hidden="true">&#183; &#183; &#183; &#10022; &#183; &#183; &#183;</p>
+
+    <div class="memory-gallery">
+
+      <figure class="memory-card">
+        <img
+          src="Nada1.jpeg"
+          alt="Foto pertama Nada yang aku lihat"
+          loading="lazy"
+          width="600" height="310"
+        >
+        <figcaption class="memory-caption">Foto pertama yang aku lihat darimu, dan aku langsung suka 🌸</figcaption>
+      </figure>
+
+      <figure class="memory-card">
+        <img
+          src="Nada2.jpeg"
+          alt="Foto favorit Nada"
+          loading="lazy"
+          width="600" height="310"
+        >
+        <figcaption class="memory-caption">Foto favoritku darimu — bahkan lebih aku suka dari yang pertama 💕</figcaption>
+      </figure>
+
+    </div>
+
+
+<!-- ══ MINI MUSIC PLAYER ══ -->
+<aside
+  class="music-player"
+  id="musicPlayer"
+  role="region"
+  aria-label="Mini pemutar musik"
+>
+  <div class="mp-top">
+
+    <!-- Cover art -->
+    <div
+      class="music-cover"
+      id="cover"
+      style="background-image:url('Terimakasih.png')"
+      role="img"
+      aria-label="Cover lagu saat ini"
+    ></div>
+
+    <!-- Info lagu -->
+    <div class="mp-info">
+      <div class="music-title" id="songTitle">Terimakasih, Nada.</div>
+      <div class="music-artist" aria-label="Artis">NADA</div>
+    </div>
+
+    <!-- Kontrol -->
+    <div class="music-controls" role="group" aria-label="Kontrol pemutaran">
+      <button
+        title="Lagu sebelumnya"
+        aria-label="Putar lagu sebelumnya"
+        onclick="prevSong()"
+      >&#9198;</button>
+
+      <button
+        class="btn-play"
+        id="playBtn"
+        aria-label="Mulai putar"
+        aria-pressed="false"
+        onclick="togglePlay()"
+      >&#9654;</button>
+
+      <button
+        title="Lagu berikutnya"
+        aria-label="Putar lagu berikutnya"
+        onclick="nextSong()"
+      >&#9197;</button>
+
+      <button
+        class="btn-list"
+        title="Tampilkan playlist"
+        aria-label="Tampilkan atau sembunyikan playlist"
+        aria-expanded="false"
+        aria-controls="playlistPanel"
+        onclick="togglePlaylist()"
+      >&#9776;</button>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="mp-progress-row">
+    <span class="mp-time" id="mp-current" aria-live="off">0:00</span>
+
+    <div
+      class="music-progress"
+      id="mp-track"
+      role="slider"
+      aria-label="Progres pemutaran"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      tabindex="0"
+      onclick="setProgress(event)"
+      onkeydown="handleProgressKey(event)"
+    >
+      <div class="music-progress-bar" id="progressBar"></div>
+    </div>
+
+    <span class="mp-time right" id="mp-duration">0:00</span>
+  </div>
+
+  <!-- Playlist (collapsible) -->
+  <div
+    class="playlist-panel"
+    id="playlistPanel"
+    role="list"
+    aria-label="Daftar lagu"
+  >
+    <div
+      class="song active"
+      role="listitem"
+      tabindex="0"
+      aria-label="Terimakasih Nada oleh Halstage — aktif"
+      onclick="changeSong('Terimakasih-Halstage.mp3','Terimakasih.png','Terimakasih, Nada.',this)"
+      onkeydown="handleSongKey(event, 'Terimakasih-Halstage.mp3','Terimakasih.png','Terimakasih, Nada.',this)"
+    >Terimakasih Nada &#8211; Halstage</div>
+
+    <div
+      class="song"
+      role="listitem"
+      tabindex="0"
+      aria-label="I Wanna Be Yours"
+      onclick="changeSong('I Wanna Be Yours.mp3','I wanna be yours.png','I Wanna Be Yours',this)"
+      onkeydown="handleSongKey(event, 'I Wanna Be Yours.mp3','I wanna be yours.png','I Wanna Be Yours',this)"
+    >I Wanna Be Yours</div>
+
+    <div
+      class="song"
+      role="listitem"
+      tabindex="0"
+      aria-label="About Nada"
+      onclick="changeSong('About Nada.mp3','About Nada.png','About Nada',this)"
+      onkeydown="handleSongKey(event, 'About Nada.mp3','About Nada.png','About Nada',this)"
+    >About Nada</div>
+  </div>
+
+  <audio id="music">
+    <source src="Terimakasih-Halstage.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio.
+  </audio>
+</aside>
+
+<!-- ══ CTA ══ -->
+<div class="cta-wrap">
+  <span class="cta-eyebrow">masih ada kejutan lain untukmu 🎁</span>
+  <a href="story.html" class="next-button">
+    <span>Buka Halaman Selanjutnya &#10145;</span>
+  </a>
+</div>
+</div>
+
+<div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+  <div class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="letter-content">
+      <h3 id="letterTitle">Untukmu, Nada</h3>
+      <p>Even if you're 'cengeng' 'jealousy' 'clumsy' 'belibet', aku tetap suka karna as long as it's you. Dan di hari spesialmu ini, aku ingin kau tahu bahwa setiap senyum dan cerita kecilmu selalu membuat hatiku lembut.</p>
+      <p>Semoga hari ulang tahunmu diberkati dengan kehangatan, pelukan, dan percaya padaku selama kamu ada untuk ku, aku akan membuat kamu nyaman dan bahagia.</p>
+      <p>Aku akan terus berada di sisimu, menjadi tempatmu pulang saat lelah, Kalo kamu melewati hari yang lelah tolong ceritakan padaku walau mungkin aku ga bisa bantu apapun, tapi setidaknya bercerita bisa membuat mu lega.</p>
+      <p>Terima kasih sudah menjadi kamu yang tulus, Makasih ya udah nerima aku lagi.</p>
+      <p>MAU DIULANG RATUSAN KALI PUN, AKU BAKAL MILIH KAMU TERUS DEH, KARNA AKU MENCINTAIMU LEBIH DARI YANG KAMU TAU 💖</p>
+    </div>
+    <div class="letter-actions">
+      <button type="button" class="letter-button letter-close" id="letterCloseBtn">Tutup 💖</button>
+      <button type="button" class="letter-button letter-again" id="letterAgainBtn">Baca Lagi</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+"use strict";
+
+/* ════════════════════════════════════════
+   COUNTDOWN — 11 April 2026, 00:00:00
+   Format: HARI · JAM · MENIT · DETIK
+════════════════════════════════════════ */
+var TARGET = new Date(2026, 3, 11, 0, 0, 0); /* April = index 3 */
+
+var elDays    = document.getElementById("cd-days");
+var elHours   = document.getElementById("cd-hours");
+var elMinutes = document.getElementById("cd-minutes");
+var elSeconds = document.getElementById("cd-seconds");
+var lockContainer = document.getElementById("lockedContent");
+var lockOverlay   = document.getElementById("lockOverlay");
+var lockNote      = document.getElementById("countdownLockNote");
+
+function pad(n) { return String(n).padStart(2, "0"); }
+
+function setLockState(isLocked) {
+  if (!lockContainer || !lockOverlay) return;
+  if (isLocked) {
+    lockContainer.classList.add("locked");
+    lockOverlay.classList.add("is-visible");
+    lockOverlay.setAttribute("aria-hidden", "false");
+    if (lockNote) {
+      lockNote.style.opacity = "1";
+      lockNote.style.transform = "translateY(0)";
+    }
+  } else {
+    lockContainer.classList.remove("locked");
+    lockOverlay.classList.remove("is-visible");
+    lockOverlay.setAttribute("aria-hidden", "true");
+    if (lockNote) {
+      lockNote.style.opacity = "0";
+      lockNote.style.transform = "translateY(8px)";
+    }
+  }
+}
+
+function tick(el, val) {
+  var str = pad(val);
+  if (el.textContent !== str) {
+    el.textContent = str;
+    el.classList.remove("tick");
+    void el.offsetWidth; /* trigger reflow untuk restart animasi */
+    el.classList.add("tick");
+    setTimeout(function () { el.classList.remove("tick"); }, 120);
+  }
+}
+
+function showLetterCard() {
+  var overlay = document.getElementById("letterOverlay");
+  if (!overlay) return;
+  overlay.classList.add("is-visible");
+  overlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  var closeBtn = document.getElementById("letterCloseBtn");
+  if (closeBtn) {
+    closeBtn.focus();
+  }
+}
+
+function hideLetterCard() {
+  var overlay = document.getElementById("letterOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("is-visible");
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function replayLetterCard() {
+  var card = document.querySelector(".letter-card");
+  if (!card) return;
+  card.classList.remove("letter-pulse");
+  void card.offsetWidth;
+  card.classList.add("letter-pulse");
+  playInteractionSound("soft");
+}
+
+function updateCountdown() {
+  var now  = new Date();
+  var diff = TARGET - now;
+
+  if (diff <= 0) {
+    setLockState(false);
+    document.getElementById("countdown").style.display     = "none";
+    document.getElementById("cdCaption").style.display     = "none";
+    document.getElementById("birthdayMessage").style.display = "block";
+    clearInterval(cdInterval);
+    startConfetti();
+    showLetterCard();
+    return;
+  }
+
+  setLockState(true);
+
+  var totalSec  = Math.floor(diff / 1000);
+  var secs      = totalSec % 60;
+  var totalMin  = Math.floor(totalSec / 60);
+  var mins      = totalMin % 60;
+  var totalHrs  = Math.floor(totalMin / 60);
+  var hrs       = totalHrs % 24;
+  var days      = Math.floor(totalHrs / 24);
+
+  tick(elDays,    days);
+  tick(elHours,   hrs);
+  tick(elMinutes, mins);
+  tick(elSeconds, secs);
+
+  /* update aria-label untuk screen reader — tiap 30 detik agar tidak berisik */
+  if (secs % 30 === 0) {
+    document.getElementById("countdown").setAttribute(
+      "aria-label",
+      days + " hari " + hrs + " jam " + mins + " menit tersisa"
+    );
+  }
+}
+
+updateCountdown();
+var cdInterval = setInterval(updateCountdown, 1000);
+
+
+/* ════════════════════════════════════════
+   CONFETTI — optimized untuk performa
+   - Adaptive jumlah partikel (mobile vs desktop)
+   - requestAnimationFrame bukan setInterval
+   - Auto-stop setelah 5 detik
+   - Pause falling elements saat confetti aktif
+════════════════════════════════════════ */
+var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var isCelebrating = false;
+var confettiAnimId = null;
+var audioCtx = null;
+var userInteracted = false;
+var rafScheduled = false;
+var parallaxElement = document.querySelector(".luxury-bg");
+
+function ensureAudioContext() {
+  if (!window.AudioContext && !window.webkitAudioContext) return null;
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume().catch(function () {});
+  }
+  return audioCtx;
+}
+
+function playInteractionSound(type) {
+  if (prefersReduced || !userInteracted) return;
+  var ctx = ensureAudioContext();
+  if (!ctx) return;
+
+  var now = ctx.currentTime;
+  var oscillator = ctx.createOscillator();
+  var gain = ctx.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+  gain.gain.setValueAtTime(0, now);
+
+  if (type === "chime") {
+    oscillator.type = "triangle";
+    oscillator.frequency.setValueAtTime(880, now);
+    gain.gain.linearRampToValueAtTime(0.07, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+  } else if (type === "soft") {
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(640, now);
+    gain.gain.linearRampToValueAtTime(0.06, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+  } else {
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(720, now);
+    gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+  }
+
+  oscillator.start(now);
+  oscillator.stop(now + 0.22);
+}
+
+function handleUserInteraction() {
+  userInteracted = true;
+  ensureAudioContext();
+}
+
+function updateParallax() {
+  if (prefersReduced || !parallaxElement) return;
+  var offset = window.scrollY * 0.04;
+  parallaxElement.style.transform = "translate3d(0, " + offset + "px, 0)";
+}
+
+window.addEventListener("pointerdown", handleUserInteraction, { once: true, passive: true });
+window.addEventListener("keydown", handleUserInteraction, { once: true, passive: true });
+window.addEventListener("scroll", function () {
+  if (prefersReduced) return;
+  if (!rafScheduled) {
+    rafScheduled = true;
+    requestAnimationFrame(function () {
+      updateParallax();
+      rafScheduled = false;
+    });
+  }
+});
+
+var overlayClose = document.getElementById("letterCloseBtn");
+var overlayAgain = document.getElementById("letterAgainBtn");
+var overlayWrap = document.getElementById("letterOverlay");
+
+if (overlayClose) {
+  overlayClose.addEventListener("click", hideLetterCard);
+}
+if (overlayAgain) {
+  overlayAgain.addEventListener("click", replayLetterCard);
+}
+if (overlayWrap) {
+  overlayWrap.addEventListener("click", function (event) {
+    if (event.target === overlayWrap) {
+      hideLetterCard();
+    }
+  });
+}
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && overlayWrap && overlayWrap.classList.contains("is-visible")) {
+    hideLetterCard();
+  }
+});
+
+function startConfetti() {
+  if (isCelebrating) return; /* jangan double trigger */
+  isCelebrating = true;
+
+  var canvas = document.getElementById("confetti");
+  var ctx    = canvas.getContext("2d");
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  /* Adaptive jumlah partikel: mobile lebih sedikit */
+  var particleCount = window.innerWidth < 768 ? 25 : 45;
+  var colors = ["#e8608a", "#f4a0bc", "#c9a96e", "#e8d5b0"];
+  var pieces = Array.from({ length: particleCount }, function () {
+    return {
+      x:     Math.random() * canvas.width,
+      y:     Math.random() * canvas.height - canvas.height,
+      r:     Math.random() * 3 + 1.5,
+      tilt:  Math.random() * 10 - 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: Math.random() * 1 + 0.8,
+      drift: Math.random() * 0.3 - 0.15
+    };
+  });
+
+  var startTime = Date.now();
+  var duration = 5000; /* auto stop setelah 5 detik */
+
+  function draw() {
+    var elapsed = Date.now() - startTime;
+
+    /* Fade out effect di akhir */
+    var opacity = 1;
+    if (elapsed > 3500) {
+      opacity = 1 - ((elapsed - 3500) / 1500);
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach(function (p) {
+      ctx.beginPath();
+      ctx.fillStyle = p.color.replace(")", ", " + opacity + ")").replace("#", "rgba(");
+      if (p.color.startsWith("#")) {
+        /* convert hex to rgba untuk opacity */
+        var hex = p.color;
+        var r = parseInt(hex.slice(1, 3), 16);
+        var g = parseInt(hex.slice(3, 5), 16);
+        var b = parseInt(hex.slice(5, 7), 16);
+        ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + opacity + ")";
+      }
+
+      ctx.ellipse(p.x, p.y, p.r, p.r * 1.5, p.tilt, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.y    += p.speed;
+      p.x    += p.drift;
+      p.tilt += (Math.random() * 4 - 2);
+
+      if (p.y > canvas.height) {
+        p.y = -10;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+
+    if (elapsed > duration) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      isCelebrating = false;
+      cancelAnimationFrame(confettiAnimId);
+      resumeFallingElements(); /* resume falling elements */
+      return;
+    }
+
+    confettiAnimId = requestAnimationFrame(draw);
+  }
+
+  pauseFallingElements(); /* pause falling elements saat confetti */
+  playInteractionSound("chime");
+  confettiAnimId = requestAnimationFrame(draw);
+}
+
+
+/* ════════════════════════════════════════
+   MINI MUSIC PLAYER
+════════════════════════════════════════ */
+var music     = document.getElementById("music");
+var isPlaying = false;
+var songList  = [
+  { src: "Terimakasih-Halstage.mp3", cover: "Terimakasih.png",     title: "Terimakasih, Nada." },
+  { src: "I Wanna Be Yours.mp3",     cover: "I wanna be yours.png", title: "I Wanna Be Yours"   },
+  { src: "About Nada.mp3",           cover: "About Nada.png",       title: "About Nada"          }
+];
+var currentIdx = 0;
+
+function fmt(s) {
+  s = Math.floor(s) || 0;
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+/* Update semua indikator state play/pause */
+function setPlayState(playing) {
+  isPlaying = playing;
+
+  var btn   = document.getElementById("playBtn");
+  var cover = document.getElementById("cover");
+
+  /* ikon: karakter Unicode agar tidak mojibake */
+  btn.innerHTML = playing ? "&#9646;&#9646;" : "&#9654;";
+  btn.setAttribute("aria-label", playing ? "Jeda" : "Mulai putar");
+  btn.setAttribute("aria-pressed", String(playing));
+  btn.classList.toggle("is-playing", playing);
+  cover.classList.toggle("is-playing", playing);
+}
+
+function togglePlay() {
+  if (isPlaying) {
+    music.pause();
+    setPlayState(false);
+    playInteractionSound("soft");
+  } else {
+    music.play().catch(function () {});
+    setPlayState(true);
+    playInteractionSound("chime");
+  }
+}
+
+/* Fade judul + cover saat ganti lagu */
+function loadSong(idx, autoplay) {
+  currentIdx = (idx + songList.length) % songList.length;
+  var s = songList[currentIdx];
+
+  /* Fade out judul */
+  var titleEl = document.getElementById("songTitle");
+  titleEl.classList.add("fading");
+
+  setTimeout(function () {
+    music.src = s.src;
+    document.getElementById("cover").style.backgroundImage = "url('" + s.cover + "')";
+    titleEl.textContent = s.title;
+    titleEl.classList.remove("fading");
+
+    document.querySelectorAll(".song").forEach(function (el, i) {
+      el.classList.toggle("active", i === currentIdx);
+    });
+
+    if (autoplay) {
+      music.play().catch(function () {});
+      setPlayState(true);
+      playInteractionSound("soft");
+    } else {
+      setPlayState(false);
+    }
+  }, 160); /* durasi fade */
+}
+
+function prevSong() { loadSong(currentIdx - 1, isPlaying); }
+function nextSong() { loadSong(currentIdx + 1, isPlaying); }
+
+function changeSong(src, cover, title, el) {
+  var idx = songList.findIndex(function (s) { return s.src === src; });
+  loadSong(idx >= 0 ? idx : 0, true);
+}
+
+/* Klik progress bar */
+function setProgress(e) {
+  if (!music.duration) return;
+  var rect = document.getElementById("mp-track").getBoundingClientRect();
+  music.currentTime = ((e.clientX - rect.left) / rect.width) * music.duration;
+}
+
+/* Keyboard: panah kiri/kanan untuk seek ±5 detik */
+function handleProgressKey(e) {
+  if (!music.duration) return;
+  if (e.key === "ArrowRight") { music.currentTime = Math.min(music.duration, music.currentTime + 5); }
+  if (e.key === "ArrowLeft")  { music.currentTime = Math.max(0,              music.currentTime - 5); }
+}
+
+/* Keyboard: Enter/Space untuk memilih lagu di playlist */
+function handleSongKey(e, src, cover, title, el) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    changeSong(src, cover, title, el);
+  }
+}
+
+/* Toggle playlist */
+function togglePlaylist() {
+  var panel = document.getElementById("playlistPanel");
+  var btn   = document.querySelector(".btn-list");
+  var isOpen = panel.classList.toggle("open");
+  btn.setAttribute("aria-expanded", String(isOpen));
+  playInteractionSound(isOpen ? "chime" : "soft");
+}
+
+/* Update progress & waktu */
+music.addEventListener("timeupdate", function () {
+  if (!music.duration) return;
+  var pct = (music.currentTime / music.duration) * 100;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("mp-current").textContent  = fmt(music.currentTime);
+  document.getElementById("mp-track").setAttribute("aria-valuenow", Math.round(pct));
+});
+
+music.addEventListener("loadedmetadata", function () {
+  document.getElementById("mp-duration").textContent = fmt(music.duration);
+});
+
+music.addEventListener("ended", function () { nextSong(); });
+
+
+/* ════════════════════════════════════════
+   CLEANUP — prevent memory leak
+════════════════════════════════════════ */
+function cleanup() {
+  clearInterval(cdInterval);
+  if (confettiAnimId) {
+    cancelAnimationFrame(confettiAnimId);
+  }
+  fallingElementIntervals.forEach(clearInterval);
+  fallingElementIntervals = [];
+}
+
+window.addEventListener("beforeunload", cleanup);
+
+/* Optional: cleanup saat visibility change */
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden && isCelebrating) {
+    pauseFallingElements();
+  } else if (isCelebrating && !animationsPaused) {
+    resumeFallingElements();
+  }
+});
+
+
+/* ════════════════════════════════════════
+   FALLING ELEMENTS — streamlined untuk performa
+   Hanya: bunny (max 2), kusink (max 2)
+   Pause auto saat confetti berjalan
+════════════════════════════════════════ */
+var animationsPaused = false;
+var fallingElementIntervals = [];
+
+function pauseFallingElements() {
+  animationsPaused = true;
+}
+
+function resumeFallingElements() {
+  animationsPaused = false;
+}
+
+/* Simplified spawn logic */
+var LIMITS = { bunny: 2, kusink: 2 };
+var counts = { bunny: 0, kusink: 0 };
+
+function spawnElement(type, createFn, interval) {
+  if (prefersReduced) return;
+
+  var intervalId = setInterval(function () {
+    if (animationsPaused || counts[type] >= LIMITS[type]) return;
+
+    counts[type]++;
+    var el = createFn();
+    document.body.appendChild(el);
+
+    var dur = parseFloat(el.style.animationDuration) * 1000 + 1500;
+    setTimeout(function () {
+      if (el.parentNode) el.remove();
+      counts[type]--;
+    }, dur);
+  }, interval);
+
+  fallingElementIntervals.push(intervalId);
+}
+
+/* Kelinci — interval 2.5 detik */
+spawnElement("bunny", function () {
+  var el = document.createElement("img");
+  el.src = "bunny.png";
+  el.classList.add("bunny");
+  el.setAttribute("aria-hidden", "true");
+  el.style.left              = Math.random() * 100 + "vw";
+  el.style.width             = (28 + Math.random() * 24) + "px";
+  el.style.animationDuration = (5.5 + Math.random() * 4) + "s";
+  return el;
+}, 2500);
+
+/* Kusink — interval 3 detik */
+spawnElement("kusink", function () {
+  var el = document.createElement("img");
+  el.src = "Kusink1.jpeg";
+  el.classList.add("kusink");
+  el.setAttribute("aria-hidden", "true");
+  el.style.left              = Math.random() * 100 + "vw";
+  var sz = Math.random() * 28 + 32;
+  el.style.width             = sz + "px";
+  el.style.borderRadius      = "50%";
+  el.style.opacity           = "0.75";
+  el.style.animationDuration = (7 + Math.random() * 5) + "s";
+  return el;
+}, 3000);
+</script>
+</body>
+</html>

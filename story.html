@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Sebuah pesan dari hati untuk Nada, berisi kenangan indah dan pesan cinta yang mendalam">
+  <meta name="theme-color" content="#1a0e12">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>For Nada 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── DESIGN TOKENS ── */
+    :root {
+      --bg-dark:       #1a0e12;
+      --bg-mid:        #2a1820;
+      --bg-card:       #221318;
+      --bg-elevated:   #2f1a22;
+      --rose:          #e8608a;
+      --rose-light:    #f4a0bc;
+      --blush:         #c96080;
+      --gold:          #c9a96e;
+      --gold-light:    #e8d5b0;
+      --text-bright:   #f9ede8;
+      --text-mid:      #d4a0b0;
+      --text-soft:     #a07080;
+      --text-muted:    #6a4050;
+      --border:        #5a2540;
+      --transition-sm: 0.25s ease;
+      --transition-md: 0.35s ease;
+      --radius-card:   24px;
+      --radius-inner:  16px;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      color: var(--text-bright);
+      background: var(--bg-dark);
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='16'%3E🌸%3C/text%3E%3C/svg%3E"), auto;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ── BACKGROUND ── */
+    .luxury-bg {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #1a0e12 0%, #2a1820 50%, #1e0f15 100%);
+      z-index: -2;
+      animation: luxuryPulse 14s ease-in-out infinite alternate;
+      will-change: opacity;
+    }
+
+    @keyframes luxuryPulse {
+      from { opacity: 0.88; }
+      to   { opacity: 1; }
+    }
+
+    .luxury-bg::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1' fill='%23e8608a' fill-opacity='0.04'/%3E%3C/svg%3E");
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ── AUDIO (hidden) ── */
+    audio { display: none; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      text-align: center;
+      padding: 88px 24px 56px;
+      animation: fadeDown 0.9s ease both;
+    }
+
+    .page-badge {
+      font-family: 'Great Vibes', cursive;
+      font-size: 18px;
+      color: var(--gold);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 26px;
+      display: inline-block;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      transition: transform var(--transition-md), box-shadow var(--transition-md);
+    }
+
+    .page-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(232,96,138,0.12);
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 7vw, 62px);
+      font-weight: 300;
+      color: var(--text-bright);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .page-header .subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: 22px;
+      color: var(--text-soft);
+      margin-top: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── STORY BOARD ── */
+    .story-board {
+      max-width: 900px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* ── STORY CARD ── */
+    .story-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      display: flex;
+      transition: transform var(--transition-md), box-shadow var(--transition-md), border-color var(--transition-md);
+      will-change: transform, box-shadow;
+    }
+
+    .story-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 24px 56px rgba(232,96,138,0.20), 0 8px 24px rgba(0,0,0,0.3);
+      border-color: var(--rose-light);
+    }
+
+    .story-card .img-wrap {
+      width: 220px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .story-card .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .story-card:hover .img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .story-content {
+      padding: 42px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-content p {
+      font-size: 16.5px;
+      line-height: 2.0;
+      color: var(--text-mid);
+      letter-spacing: 0.3px;
+    }
+
+    /* ── TEXT-ONLY CARD ── */
+    .text-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 48px 56px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      transition: transform var(--transition-md), box-shadow var(--transition-md);
+      will-change: transform;
+    }
+
+    .text-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(232,96,138,0.15), 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .note-italic {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 32px;
+      opacity: 0.85;
+    }
+
+    .compare-block {
+      margin-bottom: 42px;
+      font-size: 16.5px;
+      line-height: 2.0;
+      color: var(--text-mid);
+      letter-spacing: 0.2px;
+    }
+
+    .compare-block:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .compare-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .compare-block em {
+      font-style: italic;
+      color: var(--text-soft);
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* ── POEM SECTION ── */
+    .poem-section {
+      margin-top: 32px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-inner);
+      padding: 40px 44px;
+      border-left: 4px solid var(--rose);
+      transition: box-shadow var(--transition-md);
+    }
+
+    .poem-section:hover {
+      box-shadow: inset 0 0 1px rgba(232,96,138,0.1);
+    }
+
+    .poem-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-style: italic;
+      color: var(--rose);
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .poem-text {
+      font-size: 16.5px;
+      line-height: 2.4;
+      color: var(--text-soft);
+      white-space: pre-line;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 24px 0;
+      gap: 16px;
+    }
+
+    .divider::before {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .divider span {
+      font-size: 20px;
+      letter-spacing: 10px;
+      color: var(--gold);
+      opacity: 0.55;
+    }
+
+    /* ── LAST SECTION ── */
+    .last-section {
+      max-width: 900px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .last-section .img-wrap {
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 48px rgba(0,0,0,0.45);
+      cursor: pointer;
+      transition: box-shadow var(--transition-md);
+      will-change: box-shadow;
+    }
+
+    .last-section .img-wrap:hover {
+      box-shadow: 0 18px 56px rgba(232,96,138,0.20), 0 14px 48px rgba(0,0,0,0.5);
+    }
+
+    .last-section .img-wrap img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    .last-section .img-wrap:hover img {
+      transform: scale(1.05);
+    }
+
+    .last-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-bright);
+      margin-top: 36px;
+      letter-spacing: 1.2px;
+      line-height: 1.3;
+    }
+
+    .last-text span {
+      color: var(--rose);
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      text-align: center;
+      padding: 56px 24px 120px;
+    }
+
+    .next-btn {
+      display: inline-block;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold), var(--blush), var(--gold));
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 12px 36px rgba(232,96,138,0.26);
+      transition: transform var(--transition-md), box-shadow var(--transition-md);
+      will-change: transform, box-shadow;
+    }
+
+    .next-btn span {
+      display: block;
+      padding: 20px 60px;
+      background: var(--bg-card);
+      border-radius: 50px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--rose);
+      letter-spacing: 1.1px;
+      transition: background var(--transition-sm), color var(--transition-sm);
+    }
+
+    .next-btn:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 22px 50px rgba(232,96,138,0.35);
+    }
+
+    .next-btn:hover span {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .next-btn:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* ── BUNNY ── */
+    .bunny {
+      position: fixed;
+      top: -120px;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, opacity;
+      animation: floatDown linear forwards;
+      backface-visibility: hidden;
+      -webkit-transform: translateZ(0);
+    }
+
+    @keyframes floatDown {
+      0%   { transform: translateY(-120px) translateX(0)    rotate(0deg);   opacity: 1; }
+      25%  { transform: translateY(25vh)   translateX(16px)  rotate(80deg);  }
+      50%  { transform: translateY(50vh)   translateX(-16px) rotate(170deg); }
+      75%  { transform: translateY(75vh)   translateX(10px)  rotate(260deg); }
+      100% { transform: translateY(110vh)  translateX(-8px)  rotate(350deg); opacity: 0.2; }
+    }
+
+    /* ── CONFETTI ── */
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 12px;
+      pointer-events: none;
+      animation: confettiFall 2.6s ease forwards;
+      z-index: 999;
+      border-radius: 2px;
+      will-change: transform, opacity;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(0)     rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(340px) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .story-board {
+        gap: 32px;
+      }
+
+      .story-card {
+        flex-direction: column;
+      }
+
+      .story-card .img-wrap {
+        width: 100%;
+        height: 260px;
+      }
+
+      .story-content {
+        padding: 32px 28px;
+      }
+
+      .text-card {
+        padding: 36px 32px;
+      }
+
+      .poem-section {
+        padding: 32px 28px;
+      }
+
+      .last-section .img-wrap {
+        max-width: 100%;
+      }
+
+      .page-header {
+        padding: 72px 24px 48px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .story-card .img-wrap {
+        height: 240px;
+      }
+
+      .story-content {
+        padding: 28px 24px;
+      }
+
+      .text-card {
+        padding: 28px 24px;
+      }
+
+      .poem-section {
+        padding: 26px 22px;
+        border-left-width: 3px;
+      }
+
+      .poem-text {
+        font-size: 15.5px;
+        line-height: 2.2;
+      }
+    }
+
+    /* ── PREFERS REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="luxury-bg" aria-hidden="true"></div>
+
+  <!-- Audio element defined before use -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="page-badge">💌 for nada</div>
+    <h1>My Hope<br><em>Untuk Kamu</em></h1>
+    <p class="subtitle">words i never knew how to say out loud 🌸</p>
+  </header>
+
+  <!-- STORY BOARD -->
+  <main class="story-board">
+
+    <article class="story-card reveal">
+      <div class="img-wrap">
+        <img src="gag.jpeg" alt="Kami bermain game bersama untuk pertama kalinya">
+      </div>
+      <div class="story-content">
+        <p>Kamu tau? awalnya aku pikir aku ga mau main game, dan aku juga kurang tau banyak tentang game, tapi alhamdulillahnya aku ngerasain game ini bersama kamu untuk pertama kalinya, aku juga gatau kalau game bisa seseru ini. di game ini aku bisa ngerasain banyak hal, mulai dari seneng, sedih, kesel, dan yang paling penting aku bisa ngerasain kebersamaan dengan kamu.</p>
+      </div>
+    </article>
+
+    <article class="story-card reveal">
+      <div class="img-wrap">
+        <img src="patapim.jpeg" alt="Bermain map lompat-lompat bersama kamu">
+      </div>
+      <div class="story-content">
+        <p>Ini juga masih menjadi game favorit aku, mungkin map nya ga terlalu bagus dan ga ada seru nya, tapi aku bisa senang walaupun hanya bermain map gampang, cuman lompat-lompat dan menunggu waktu nya namun selagi aku bermain aku bisa melihat kamu yang sedang berusaha melewati nya itu bkin aku ketawa bgt, dan aku merasa kalo aku sudah berbeda bukan seperti aku yang dulu, emang sih gamenya simpel tapi aku main nya bareng kamu.</p>
+      </div>
+    </article>
+
+    <section class="text-card reveal">
+      <p class="note-italic">(Ini mungkin beberapa kalimat yang kesan nya lebay sih, but i hope you like it)</p>
+
+      <div class="compare-block">
+        <b class="compare-label">In Indonesia We Say:</b>
+        "Senang bisa mengenalmu"
+      </div>
+
+      <div class="compare-block">
+        <b class="compare-label">But in sastra Indonesia We Say:</b>
+        <em>"Diperjalanan yang panjang dan sering melelahkan, Hadirmu seperti jeda yang tak diminta namun sangat aku butuhkan. Membuat langkah terasa lebih ringan meski tujuan tak pernah kita sepakati bersama.<br><br>
+        Aku belajar bahwa tidak semua pertemuan datang untuk tinggal, sebagian hanya ingin mengajarkan bagaimana caranya merasa cukup tanpa harus memiliki.<br><br>
+        Maka jika kelak arah membawa kita menjauh, aku tetap menyebut namamu sebagai bagian kecil dari hidup yang pernah membuat aku bersyukur, karena semesta mempertemukan kita walau hanya sementara, dan aku percaya bahwa setiap pertemuan memiliki makna, bahkan jika itu hanya untuk mengajarkan kita bagaimana cara melepaskan dengan ikhlas."</em>
+      </div>
+
+      <div class="poem-section">
+        <div class="poem-title">Jika Suatu Hari Kita Berjalan Berbeda</div>
+        <div class="poem-text">"Jika suatu hari nanti kita menjadi dua orang
+yang berjalan di arah yang berbeda,
+aku berharap semesta tetap memperlakukanmu dengan lembut.
+
+Seperti caramu dulu memperlakukan hari-hariku,
+yang sederhana,
+namun cukup untuk membuatku merasa
+bahwa dunia tidak selalu sepi."
+
+"Dan mungkin suatu saat,
+ketika kita sama-sama sudah jauh dari cerita ini,
+aku masih akan mengingatmu
+bukan sebagai seseorang yang hilang,
+
+melainkan sebagai seseorang
+yang pernah membuat hidupku terasa lebih hidup."</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="divider" aria-hidden="true"><span>💗</span></div>
+
+  <!-- LAST SECTION -->
+  <section class="last-section reveal">
+    <div class="img-wrap" onclick="launchConfetti(event)" role="button" aria-label="Klik untuk memunculkan confetti">
+      <img src="Map.jpeg" alt="Momen spesial kita bersama">
+    </div>
+    <div class="last-text">I Love You <span>3000</span></div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-wrap reveal">
+    <a href="next.html" class="next-btn">
+      <span>Baca Pesan Ku Ya 💕</span>
+    </a>
+  </div>
+
+  <script>
+    /* ── AUDIO ── */
+    (function () {
+      var audio = document.getElementById("bgMusic");
+      if (!audio) return; /* audio element not found, skip */
+
+      var played = false;
+
+      function tryPlay() {
+        if (!played && audio && typeof audio.play === "function") {
+          audio.volume = 0.5; /* set default volume */
+          audio.play().then(function () {
+            played = true;
+          }).catch(function (error) {
+            /* autoplay blocked or error — silently ignore */
+          });
+        }
+      }
+
+      /* Try to play on user interaction */
+      document.addEventListener("click", tryPlay, { once: false });
+      document.addEventListener("touchstart", tryPlay, { once: false });
+    })();
+
+    /* ── SCROLL REVEAL ── */
+    (function () {
+      var items = document.querySelectorAll(".reveal");
+
+      if (!("IntersectionObserver" in window)) {
+        /* Fallback untuk browser yang tidak mendukung IntersectionObserver */
+        items.forEach(function (el) { el.classList.add("visible"); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+
+    /* ── CONFETTI ── */
+    function launchConfetti(e) {
+      var colors = ["#e8608a","#f4a0bc","#c9a96e","#e8d5b0","rgba(255,255,255,0.5)"];
+      var fragment = document.createDocumentFragment();
+      var pieceCount = 45; /* reduced from 50+ for better performance */
+
+      for (var i = 0; i < pieceCount; i++) {
+        var piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+        piece.style.left = (e.clientX + (Math.random() - 0.5) * 130) + "px";
+        piece.style.top  = e.clientY + "px";
+        piece.style.background    = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.transform     = "rotate(" + Math.floor(Math.random() * 360) + "deg)";
+        piece.style.animationDelay = (Math.random() * 0.35).toFixed(2) + "s";
+        fragment.appendChild(piece);
+      }
+
+      document.body.appendChild(fragment);
+
+      /* Cleanup confetti pieces after animation */
+      setTimeout(function () {
+        var pieces = document.querySelectorAll(".confetti-piece");
+        pieces.forEach(function (p) { 
+          if (p.parentNode) p.remove(); 
+        });
+      }, 3200);
+    }
+
+    /* ── BUNNY (optimized for performance) ── */
+    (function () {
+      var MAX_BUNNIES   = 2;    /* reduced from 5 to 2 for better performance */
+      var INTERVAL_MS   = 2800; /* increased interval for less frequent spawning */
+      var activeBunnies = 0;
+      var intervalId    = null;
+      var isPaused      = false;
+
+      function createBunny() {
+        if (activeBunnies >= MAX_BUNNIES || isPaused) return;
+
+        var el = document.createElement("img");
+        el.src = "bunny.png";
+        el.alt = ""; /* decorative image */
+        el.setAttribute("aria-hidden", "true");
+        el.classList.add("bunny");
+        el.style.left            = (Math.random() * 100) + "vw";
+        el.style.width           = (28 + Math.random() * 32) + "px";
+        var duration             = 4.5 + Math.random() * 5;
+        el.style.animationDuration = duration + "s";
+
+        document.body.appendChild(el);
+        activeBunnies++;
+
+        setTimeout(function () {
+          if (el.parentNode) el.remove();
+          activeBunnies--;
+        }, (duration + 0.5) * 1000);
+      }
+
+      /* Pause bunnies when tab is hidden */
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          isPaused = true;
+          clearInterval(intervalId);
+          intervalId = null;
+        } else {
+          isPaused = false;
+          if (!intervalId) intervalId = setInterval(createBunny, INTERVAL_MS);
+        }
+      });
+
+      /* Respect prefers-reduced-motion */
+      var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReduced) {
+        intervalId = setInterval(createBunny, INTERVAL_MS);
+      }
+
+      /* Cleanup on page unload */
+      window.addEventListener("beforeunload", function () {
+        clearInterval(intervalId);
+        var bunnies = document.querySelectorAll(".bunny");
+        bunnies.forEach(function (b) { if (b.parentNode) b.remove(); });
+      });
+    })();
+  </script>
+
+</body>
+</html>
